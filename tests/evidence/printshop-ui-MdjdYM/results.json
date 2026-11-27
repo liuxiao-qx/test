@@ -1,0 +1,322 @@
+{
+  "entry": "index.html",
+  "sources": {
+    "index.html": "675962f97c5ef01c69f49b4a2c47336b818f8033aaecac868014d4588ed719ca",
+    "assets/styles.css": "734fba28be551e733292b86e3682fc165f1bc4f9be682aedde51eb2ad57b11ca",
+    "browser-test.cjs": "bc3849abf512eb41f2fac590caaf3ba9dd0d61a1798670c2c56dc42d61318b88",
+    "assets/images/bay.svg": "1b53c5384909b04c162235fea66fbbfb800f780d61c43efccd0ff507d054e4b0",
+    "assets/images/mist.svg": "c5ecee6f2e24d01b9ae8932f339954cbd798d154ebc99caf8fa9aeb122f4ce2a",
+    "assets/images/ridge.svg": "0b0445ebc5e32061d5f2aeb7e6cc5ed031eca40d83326053aaea405cd35d0b5c",
+    "assets/images/tide.svg": "cd2eef1e760d401dfb5e3d0fa21fa0a30a2bcd055cad715dfd5cce8a65d473f4"
+  },
+  "screenshots": {
+    "1440-hills.png": "b3cef4e04e7f17218c2f45d5894f0c505be16694675bf0718ecdcbb4171d3184",
+    "1440-home.png": "d0a1f305a02bc4453dfafad287e1e2a20efc1d7bd514955d9fcbefc2d8c29f90",
+    "390-hills.png": "15852e63e1e090b539313865c523c454ba0180b09b788e0999b34598599400bb",
+    "390-home.png": "9988750950a802d5eab86587a32ccfe1f8770679f55de9fff848c19abe889382"
+  },
+  "browserTest": {
+    "navigation": [
+      {
+        "width": 1440,
+        "selector": ".button",
+        "hash": "#products"
+      },
+      {
+        "width": 1440,
+        "selector": "header a[href=\"#categories\"]",
+        "hash": "#categories"
+      },
+      {
+        "width": 1440,
+        "selector": "header a[href=\"#products\"]",
+        "hash": "#products"
+      },
+      {
+        "width": 1440,
+        "selector": "a[href=\"#coast\"]",
+        "hash": "#coast"
+      },
+      {
+        "width": 1440,
+        "selector": "a[href=\"#hills\"]",
+        "hash": "#hills"
+      },
+      {
+        "width": 390,
+        "selector": ".button",
+        "hash": "#products"
+      },
+      {
+        "width": 390,
+        "selector": "header a[href=\"#categories\"]",
+        "hash": "#categories"
+      },
+      {
+        "width": 390,
+        "selector": "header a[href=\"#products\"]",
+        "hash": "#products"
+      },
+      {
+        "width": 390,
+        "selector": "a[href=\"#coast\"]",
+        "hash": "#coast"
+      },
+      {
+        "width": 390,
+        "selector": "a[href=\"#hills\"]",
+        "hash": "#hills"
+      }
+    ],
+    "categories": [
+      {
+        "width": 1440,
+        "hash": "#coast",
+        "direct": true,
+        "reload": true
+      },
+      {
+        "width": 1440,
+        "hash": "#hills",
+        "direct": true,
+        "reload": true
+      },
+      {
+        "width": 390,
+        "hash": "#coast",
+        "direct": true,
+        "reload": true
+      },
+      {
+        "width": 390,
+        "hash": "#hills",
+        "direct": true,
+        "reload": true
+      }
+    ],
+    "keyboard": [
+      {
+        "width": 1440,
+        "tabs": 4,
+        "enter": "#products"
+      },
+      {
+        "width": 1440,
+        "tabs": 2,
+        "selector": "header a[href=\"#categories\"]",
+        "enter": "#categories"
+      },
+      {
+        "width": 1440,
+        "tabs": 3,
+        "selector": "header a[href=\"#products\"]",
+        "enter": "#products"
+      },
+      {
+        "width": 1440,
+        "tabs": 5,
+        "selector": "a[href=\"#coast\"]",
+        "enter": "#coast"
+      },
+      {
+        "width": 1440,
+        "tabs": 6,
+        "selector": "a[href=\"#hills\"]",
+        "enter": "#hills"
+      },
+      {
+        "width": 390,
+        "tabs": 4,
+        "enter": "#products"
+      },
+      {
+        "width": 390,
+        "tabs": 2,
+        "selector": "header a[href=\"#categories\"]",
+        "enter": "#categories"
+      },
+      {
+        "width": 390,
+        "tabs": 3,
+        "selector": "header a[href=\"#products\"]",
+        "enter": "#products"
+      },
+      {
+        "width": 390,
+        "tabs": 5,
+        "selector": "a[href=\"#coast\"]",
+        "enter": "#coast"
+      },
+      {
+        "width": 390,
+        "tabs": 6,
+        "selector": "a[href=\"#hills\"]",
+        "enter": "#hills"
+      }
+    ],
+    "resize": [
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "hero": 2,
+        "grid": 2
+      },
+      {
+        "width": 681,
+        "scroll": 681,
+        "hero": 2,
+        "grid": 2
+      },
+      {
+        "width": 680,
+        "scroll": 680,
+        "hero": 1,
+        "grid": 2
+      },
+      {
+        "width": 451,
+        "scroll": 451,
+        "hero": 1,
+        "grid": 2
+      },
+      {
+        "width": 450,
+        "scroll": 450,
+        "hero": 1,
+        "grid": 1
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "hero": 1,
+        "grid": 1
+      }
+    ],
+    "network": [
+      {
+        "width": 1440,
+        "hash": "#coast",
+        "images": [
+          {
+            "src": "assets/images/tide.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/tide.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/bay.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/ridge.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/mist.svg",
+            "status": 200,
+            "width": 400
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "hash": "#hills",
+        "images": [
+          {
+            "src": "assets/images/tide.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/tide.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/bay.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/ridge.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/mist.svg",
+            "status": 200,
+            "width": 400
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "hash": "#coast",
+        "images": [
+          {
+            "src": "assets/images/tide.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/tide.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/bay.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/ridge.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/mist.svg",
+            "status": 200,
+            "width": 400
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "hash": "#hills",
+        "images": [
+          {
+            "src": "assets/images/tide.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/tide.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/bay.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/ridge.svg",
+            "status": 200,
+            "width": 400
+          },
+          {
+            "src": "assets/images/mist.svg",
+            "status": 200,
+            "width": 400
+          }
+        ]
+      }
+    ]
+  }
+}

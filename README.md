@@ -1,1 +1,6 @@
-# test
+# 叠岸版画社
+
+静态中文首页入口为 `index.html`。在仓库根目录运行 `python3 -m http.server 8000` 后访问 http://localhost:8000/ 。
+
+品牌、商品与价格在 `index.html`，四幅示例版画在 `assets/images/`，响应式布局在 `assets/styles.css`。
+回归测试命令为 `python3 -B -m unittest discover -v`。
