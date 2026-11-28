@@ -81,8 +81,8 @@ async function main() {
     })()`),hash);
   }
   const catalog = [
-    ['潮汐 · 艺术微喷版画', '¥129'], ['月湾 · 艺术微喷版画', '¥129'],
-    ['叠岭 · 艺术微喷版画', '¥159'], ['雾山 · 艺术微喷版画', '¥159']
+    ['潮汐 · 艺术微喷版画', '¥168'], ['月湾 · 艺术微喷版画', '¥168'],
+    ['叠岭 · 艺术微喷版画', '¥198'], ['雾山 · 艺术微喷版画', '¥198']
   ];
   async function observeCards(id, hash) {
     const expected = hash === '#coast' ? catalog.slice(0, 2)
