@@ -16,8 +16,8 @@ class HomepageTests(unittest.TestCase):
         self.assertEqual(self.body.find(".//a[@class='button']").get('href'), '#products')
 
     def test_catalog(self):
-        expected = {'coast': [('潮汐', '¥128'), ('月湾', '¥128')],
-                    'hills': [('叠岭', '¥158'), ('雾山', '¥158')]}
+        expected = {'coast': [('潮汐', '¥129'), ('月湾', '¥129')],
+                    'hills': [('叠岭', '¥159'), ('雾山', '¥159')]}
         links = self.body.findall(".//nav[@aria-label='版画分类']/a")
         self.assertCountEqual([a.attrib['href'][1:] for a in links], expected.keys())
         for group, products in expected.items():

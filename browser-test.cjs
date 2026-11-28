@@ -80,6 +80,19 @@ async function main() {
       return nodes.every(n=>{const r=n.getBoundingClientRect();return r.top>=-1 && r.bottom<=innerHeight+1});
     })()`),hash);
   }
+  const catalog = [
+    ['潮汐 · 艺术微喷版画', '¥129'], ['月湾 · 艺术微喷版画', '¥129'],
+    ['叠岭 · 艺术微喷版画', '¥159'], ['雾山 · 艺术微喷版画', '¥159']
+  ];
+  async function observeCards(id, hash) {
+    const expected = hash === '#coast' ? catalog.slice(0, 2)
+      : hash === '#hills' ? catalog.slice(2) : catalog;
+    const selector = expected === catalog ? 'main article' : hash + ' + .grid article';
+    const actual = await run(`Array.from(document.querySelectorAll(${JSON.stringify(selector)}), card =>
+      [card.querySelector('h4').innerText, card.querySelector('p').innerText])`);
+    assert.deepEqual(actual, expected, id);
+    return {id, expected, names:actual.map(row => row[0]), prices:actual.map(row => row[1])};
+  }
   async function shot(name) {
     fs.writeFileSync(path.join(out,name+'.png'),Buffer.from((await call('Page.captureScreenshot')).data,'base64'));
   }
@@ -102,28 +115,41 @@ async function main() {
       assert.equal(layout.grid,width<=450?1:2);
       report.resize.push(layout);
       if (![1440,390].includes(width)) continue;
+      assert.equal(await run('innerHeight'), height);
+      (report.homepage ||= []).push({width,height,...await observeCards('homepage','')});
+      await run('Promise.all([...document.images].map(img => img.decode())).then(() => true)');
+      const {cssContentSize: size} = await call('Page.getLayoutMetrics');
+      const full = await call('Page.captureScreenshot', {captureBeyondViewport:true,
+        clip:{x:0,y:0,width:size.width,height:size.height,scale:1}});
+      fs.writeFileSync(path.join(out,width+'-full.png'), Buffer.from(full.data,'base64'));
       await shot(width+'-home');
       for (const [selector,hash] of [['.button','#products'],['header a[href="#categories"]','#categories'],['header a[href="#products"]','#products'],['a[href="#coast"]','#coast'],['a[href="#hills"]','#hills']]) {
+        await visit('about:blank');
+        await visit(url);
         const point = await run(`(() => {
           const a=document.querySelector(${JSON.stringify(selector)});a.scrollIntoView({block:'center'});
           const r=a.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};
         })()`);
         for (const type of ['mousePressed','mouseReleased']) await call('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1});
         await target(hash);
-        report.navigation.push({width,selector,hash});
+        const fields = selector.startsWith('header') ? {} :
+          await observeCards(hash === '#products' ? 'browse-products' : 'click-'+hash.slice(1), hash);
+        report.navigation.push({width,height,selector,hash,...fields});
       }
       await shot(width+'-hills');
       for(const hash of ['#coast','#hills']){
         await visit('about:blank');
         await visit(url+hash);
         await target(hash);
+        const directCards = await observeCards('direct-'+hash.slice(1), hash);
         const start=await run('performance.timeOrigin');
         await call('Page.reload',{ignoreCache:true});
         for(let i=0;i<100 && await run('performance.timeOrigin')===start;i++) await new Promise(resolve=>setTimeout(resolve,50));
         assert.notEqual(await run('performance.timeOrigin'),start);
         await ready(url+hash);
         await target(hash);
-        report.categories.push({width,hash,direct:true,reload:true});
+        const reloadCards = await observeCards('reload-'+hash.slice(1), hash);
+        report.categories.push({width,height,hash,direct:true,reload:true,directCards,reloadCards});
         await run('scrollTo(0,document.body.scrollHeight)');
         const images=await run(`Promise.all([...document.images].map(async i=>{
           await i.decode();return {src:i.getAttribute('src'),status:performance.getEntriesByName(i.currentSrc).at(-1)?.responseStatus,width:i.naturalWidth};
