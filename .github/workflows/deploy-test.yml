@@ -1,0 +1,56 @@
+name: Deploy test project
+run-name: Deploy ${{ github.ref_name }}
+on:
+  push:
+    tags: ['lf-proj-1b1a-*']
+permissions:
+  contents: read
+concurrency:
+  group: proj-1b1a-staging
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify release and run tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" == "lf-proj-1b1a-$GITHUB_SHA" ]]
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          python3 -m unittest discover -v
+      - name: Publish static site and verify deployed revision
+        shell: bash
+        env:
+          HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          DEPLOY_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          HOST_KEYS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SITE_URL: ${{ vars.TEST_SITE_URL }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${HOST:?Missing SSH_HOST}" "${SSH_USER:?Missing SSH_USER}" "${DEPLOY_KEY:?Missing SSH_PRIVATE_KEY}" "${HOST_KEYS:?Missing SSH_KNOWN_HOSTS}" "${SITE_URL:?Missing TEST_SITE_URL}"
+          [[ "$HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && "$SSH_USER" =~ ^[a-z_][a-z0-9_-]*$ && "$SITE_URL" == https://* ]]
+          key=$(mktemp)
+          known=$(mktemp)
+          trap 'rm -f "$key" "$known"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$key"
+          printf '%s\n' "$HOST_KEYS" > "$known"
+          remote=(ssh -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known" -i "$key" "$SSH_USER@$HOST")
+          root=/srv/loopforge/proj-1b1a
+          stage="stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git archive "$GITHUB_SHA" index.html assets | "${remote[@]}" "set -eu; cd '$root'; mkdir '$stage'; tar -xf - -C '$stage'; printf '%s\n' '$GITHUB_SHA' > '$stage/version.txt'; chmod -R a+rX '$stage'"
+          prior=$("${remote[@]}" "cd '$root' && (readlink current || true)")
+          [[ -z "$prior" || "$prior" =~ ^release-[a-f0-9]{40}$ ]]
+          "${remote[@]}" "set -eu; cd '$root'; if test -d 'release-$GITHUB_SHA'; then rm -r '$stage'; else mv '$stage' 'release-$GITHUB_SHA'; fi; ln -s 'release-$GITHUB_SHA' '$stage.link'; mv -Tf '$stage.link' current"
+          if ! curl -fsS --max-time 20 "${SITE_URL%/}/?release=$GITHUB_SHA" -o /dev/null || [[ "$(curl -fsS --max-time 20 "${SITE_URL%/}/version.txt?release=$GITHUB_SHA")" != "$GITHUB_SHA" ]]; then
+            "${remote[@]}" "set -eu; cd '$root'; if test -n '$prior'; then ln -s '$prior' '$stage.rollback'; mv -Tf '$stage.rollback' current; else rm -f current; fi"
+            exit 1
+          fi
+          "${remote[@]}" "set -eu; cd '$root'; touch 'release-$GITHUB_SHA'; ls -1dt release-* | grep -vx 'release-$GITHUB_SHA' | tail -n +4 | while read -r old; do case \"\$old\" in release-*) rm -r -- \"\$old\";; esac; done"
